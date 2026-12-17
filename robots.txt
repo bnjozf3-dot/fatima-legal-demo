@@ -1,0 +1,6 @@
+# نموذج عرض تجريبي — غير مفتوح للفهرسة حتى يُسلَّم للعميل.
+# عند الإطلاق الفعلي: استبدل Disallow: / بـ Allow: /، واجعل وسم robots في الصفحات index, follow.
+User-agent: *
+Disallow: /
+
+Sitemap: https://fatima-legal-demo.pages.dev/sitemap.xml

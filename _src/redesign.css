@@ -1,0 +1,269 @@
+/* =====================================================================
+   طبقة إعادة التصميم — هوية تحريرية: أسود/أوف-وايت، عنابي كلمسة فقط
+   ===================================================================== */
+:root{
+  --brand:#571310;
+  --brand-deep:#0D0D0C;
+  --brand-soft:#6E201C;
+  --accent:#8A6A3B;
+  --paper:#F6F4EF;
+  --tint:#EFEBE3;
+  --white:#FFFFFF;
+  --ink:#0D0D0C;
+  --muted:#5C5852;
+  --line:rgba(13,13,12,.14);
+  --line-soft:rgba(13,13,12,.08);
+  --line-light:rgba(255,255,255,.18);
+  --wrap:1180px;
+  --r:0px;
+  --shadow:none;
+}
+
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.8}
+
+h1,h2,h3,h4{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:700;line-height:1.16;letter-spacing:-.012em}
+h1{font-size:clamp(2.2rem,7.6vw,4.6rem)}
+h2{font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.2}
+h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:1.06rem;line-height:1.45;letter-spacing:0}
+
+.wrap{max-width:var(--wrap);padding-inline:20px;margin-inline:auto}
+@media (min-width:760px){.wrap{padding-inline:32px}}
+
+/* ---------- المسافات والأقسام ---------- */
+.section{padding:clamp(58px,8vw,104px) 0}
+.section-tint{background:transparent;border-top:1px solid var(--line-soft)}
+.section-head{max-width:780px;margin:0 0 clamp(28px,4vw,52px)}
+.section-head .lead{color:var(--muted);margin:18px 0 0;font-size:1.02rem;line-height:1.85;max-width:60ch}
+.section-head-light .lead{color:rgba(255,255,255,.72)}
+
+.eyebrow{
+  font-family:"IBM Plex Sans Arabic",sans-serif;
+  font-size:.68rem;font-weight:600;letter-spacing:.22em;
+  color:var(--brand);text-transform:none;margin:0 0 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;display:block;flex:none;opacity:.8}
+.eyebrow-light{color:rgba(255,255,255,.72)}
+
+/* ---------- الأزرار ---------- */
+.btn{
+  border-radius:0;font-weight:600;letter-spacing:.01em;
+  padding:14px 22px;font-size:.92rem;border:1px solid transparent;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn-solid{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn-solid:hover{background:#3E0C0A;border-color:#3E0C0A}
+.btn-outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-light{background:#fff;color:var(--ink);border-color:#fff}
+.btn-light:hover{background:var(--tint);border-color:var(--tint)}
+.btn-lg{padding:16px 26px;font-size:.95rem}
+
+/* ---------- الهيدر ---------- */
+.site-header{background:rgba(246,244,239,.94);border-bottom:1px solid var(--line-soft);backdrop-filter:saturate(140%) blur(8px)}
+.brand-name{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:-.01em}
+.nav a{font-size:.9rem}
+
+/* ---------- الهيرو ---------- */
+.hero{min-height:min(88vh,760px);display:flex;align-items:flex-end;background:#0D0D0C}
+.hero-bg{object-position:50% 40%}
+.hero-scrim{
+  background:
+    linear-gradient(180deg,rgba(6,6,6,.55) 0%,rgba(6,6,6,.18) 42%,rgba(6,6,6,.92) 100%),
+    linear-gradient(270deg,rgba(6,6,6,.94) 0%,rgba(6,6,6,.55) 58%,rgba(6,6,6,.08) 100%);
+}
+.hero-inner{padding:clamp(72px,14vh,140px) 0 clamp(38px,6vh,64px)}
+.hero h1{max-width:15ch;margin:0 0 22px;color:#fff;font-weight:700;line-height:1.1}
+.hero-lead{max-width:46ch;color:rgba(255,255,255,.82);font-size:1.02rem;line-height:1.9;margin:0 0 26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.hero-note{font-size:.8rem;color:rgba(255,255,255,.62);max-width:44ch;margin:0}
+.hero .eyebrow{margin-bottom:22px}
+
+/* ---------- شريط مجالات العمل (البصمة) ---------- */
+.fields-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.fields-band .wrap{padding-block:18px}
+.fields-track{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
+  font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;
+  font-size:clamp(.92rem,2.9vw,1.32rem);letter-spacing:-.005em;color:var(--ink);
+}
+.fields-track span{white-space:nowrap}
+.fields-track i{width:5px;height:5px;border-radius:50%;background:var(--brand);display:block;flex:none;opacity:.85}
+
+/* ---------- الصفوف القصيرة تحت الهيرو ---------- */
+.promise-row{background:transparent;border-bottom:1px solid var(--line-soft);padding:22px 0}
+.promise-row ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.promise-row li{font-size:.84rem;color:var(--muted);display:flex;gap:10px;align-items:baseline}
+.promise-row li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none;transform:translateY(-2px)}
+
+.strip{background:transparent;border-bottom:1px solid var(--line-soft);padding:clamp(30px,5vw,46px) 0}
+.strip-grid{display:grid;gap:22px}
+.strip-item .strip-title{
+  font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;
+  font-size:clamp(1.15rem,3.4vw,1.5rem);color:var(--ink);margin:0 0 6px;line-height:1.25;letter-spacing:-.01em;
+}
+.strip-item p{margin:0;font-size:.84rem;line-height:1.75;color:var(--muted);max-width:34ch}
+
+/* ---------- الخدمات: قائمة تحريرية ---------- */
+.svc-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc-row{
+  display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;
+  padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+}
+.svc-row .svc-ico{grid-row:span 2;width:30px;height:30px;display:grid;place-items:center;color:var(--brand);margin-top:4px}
+.svc-row .svc-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.svc-row .svc-title{
+  font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;
+  font-size:clamp(1.18rem,4.2vw,1.85rem);line-height:1.28;letter-spacing:-.015em;color:var(--ink);
+}
+.svc-row .svc-desc{font-size:.88rem;line-height:1.8;color:var(--muted);max-width:62ch}
+.svc-row .svc-go{display:none}
+.svc-row:hover .svc-title{color:var(--brand)}
+.svc-row:focus-visible{outline:2px solid var(--brand);outline-offset:6px}
+
+/* ---------- عن المكتب ---------- */
+.about-grid{display:grid;gap:28px;align-items:start}
+.about-media{margin:0;position:relative}
+.about-media img{width:100%;height:auto;display:block;filter:grayscale(.12) contrast(1.02)}
+.about-media figcaption{margin-top:12px;font-size:.76rem;letter-spacing:.06em;color:var(--muted)}
+.about-body h2{max-width:22ch}
+.about-body p{font-size:.95rem;line-height:1.9;color:#2B2926;max-width:60ch}
+.about-body blockquote{
+  margin:26px 0;padding:0 18px 0 0;border-right:2px solid var(--brand);
+  font-family:"Amiri",serif;font-size:1.18rem;line-height:1.75;color:var(--ink);
+}
+.sectors-label{font-size:.72rem;letter-spacing:.18em;color:var(--brand);margin:22px 0 10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);padding:6px 12px;font-size:.78rem;color:var(--muted)}
+
+/* ---------- شريط الصور ---------- */
+.photo-band{background:transparent;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:clamp(28px,5vw,44px) 0}
+.photo-band-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.photo-band-grid img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1/1;filter:grayscale(.2)}
+.photo-band-note{font-size:.72rem;color:var(--muted);margin:12px 0 0;letter-spacing:.02em}
+
+/* ---------- الفريق ---------- */
+.team-grid{grid-template-columns:1fr;gap:18px}
+.team-card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0;box-shadow:none}
+.team-photo{border:1px dashed var(--line);background:#EFEBE3;border-radius:0}
+.team-name{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;font-size:1.02rem}
+.team-role{color:var(--muted);font-size:.8rem}
+.team-links span{border-radius:0;border-color:var(--line-soft)}
+.team-note{font-size:.78rem;color:var(--muted)}
+
+/* ---------- الخبرات ---------- */
+.exp-grid{display:grid;gap:0;border-top:1px solid var(--line)}
+.exp{border-bottom:1px solid var(--line);padding:16px 0;display:grid;gap:2px}
+.exp a{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:clamp(1rem,3.2vw,1.24rem);color:var(--ink);text-decoration:none;line-height:1.4}
+.exp a:hover{color:var(--brand)}
+.exp span{font-size:.74rem;letter-spacing:.12em;color:var(--muted)}
+
+/* ---------- القسم الغامق: كيف نبدأ ---------- */
+.section-dark{background:#0D0D0C;color:#fff}
+.section-dark .section-head h2{color:#fff}
+.section-dark .eyebrow{color:#D9C08C}
+.steps{display:grid;gap:0;margin:0 0 40px;border-top:1px solid var(--line-light)}
+.steps li{border-top:0;border-bottom:1px solid var(--line-light);padding:20px 0}
+.step-num{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.2em;color:#D9C08C}
+.steps h3{color:#fff;font-size:clamp(1.05rem,3.4vw,1.3rem);margin:8px 0 6px;font-weight:700}
+.steps p{color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.85;max-width:56ch}
+.promises{border-top:0;gap:0;display:grid}
+.promise{border-top:1px solid var(--line-light);padding:16px 0}
+.promise strong{font-size:.9rem;font-weight:600;color:#fff}
+.promise span{color:rgba(255,255,255,.62);font-size:.82rem}
+
+/* ---------- الأسئلة ---------- */
+.faq-grid{display:grid;gap:0}
+.faq-head{margin-bottom:26px}
+.faq details{border-top:1px solid var(--line);padding:0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{
+  font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:1rem;
+  padding:18px 0;line-height:1.5;color:var(--ink);cursor:pointer;
+}
+.faq details p{color:var(--muted);font-size:.88rem;line-height:1.9;padding-bottom:18px;max-width:66ch}
+.faq summary::after{color:var(--brand);font-weight:400}
+
+/* ---------- المكاتب ---------- */
+.office-grid{display:grid;gap:0;border-top:1px solid var(--line)}
+.office-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:20px 0}
+.office-card.is-pending{background:transparent;border-style:solid;border-bottom:1px solid var(--line)}
+.office-tag{font-size:.66rem;letter-spacing:.2em;color:var(--brand);margin:0 0 8px}
+.office-card h3{font-size:1.3rem;font-weight:700}
+.office-list li{border-top:1px solid var(--line-soft);font-size:.86rem}
+.office-list .ci{color:var(--muted);letter-spacing:.06em}
+.office-pending,.office-note{color:var(--muted);font-size:.82rem}
+
+/* ---------- التواصل ---------- */
+.contact-grid{display:grid;gap:34px}
+.contact-body h2{color:var(--ink);max-width:24ch}
+.contact-body .lead{color:var(--muted)}
+.contact-list{border-top:1px solid var(--line)}
+.contact-list li{border-bottom:1px solid var(--line);border-top:0;padding:14px 0;font-size:.9rem}
+.contact-list .ci{color:var(--muted);letter-spacing:.08em;font-size:.72rem}
+.contact-list .cv a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--brand)}
+.contact-form{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0;box-shadow:none}
+.field input,.field select,.field textarea{
+  border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;
+  padding:10px 0;font-size:.95rem;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--brand)}
+.field label{font-size:.72rem;letter-spacing:.1em;color:var(--muted)}
+.demo-note{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line-soft);padding-top:14px}
+.btn-block{border-radius:0;width:100%}
+
+/* ---------- شريط الدعوة ---------- */
+.cta-band{position:relative;isolation:isolate;color:#fff;background:#0D0D0C}
+.cta-band img{filter:grayscale(.35) brightness(.6)}
+.cta-scrim{background:linear-gradient(180deg,rgba(6,6,6,.72),rgba(6,6,6,.9))}
+.cta-inner h2{color:#fff;font-size:clamp(1.6rem,5.4vw,3rem);max-width:20ch;line-height:1.14}
+.cta-inner p{color:rgba(255,255,255,.78);max-width:44ch}
+
+/* ---------- الفوتر ---------- */
+.site-footer{background:#0D0D0C;color:rgba(255,255,255,.72);padding:clamp(44px,7vw,72px) 0 24px;border-top:1px solid rgba(255,255,255,.1)}
+.footer-grid{display:grid;gap:30px}
+.footer-brand p{font-size:.85rem;color:rgba(255,255,255,.6);max-width:34ch;line-height:1.85}
+.footer-logo{filter:grayscale(1) brightness(2.4);width:120px;height:auto}
+.footer-col h3{font-size:.68rem;letter-spacing:.22em;color:rgba(255,255,255,.5);font-weight:600;margin:0 0 12px;text-transform:none}
+.footer-col a,.footer-col p{display:block;color:rgba(255,255,255,.78);text-decoration:none;font-size:.86rem;margin:0 0 8px;line-height:1.7}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:clamp(30px,5vw,44px);padding-top:18px;display:grid;gap:8px}
+.footer-bottom p{margin:0;font-size:.76rem;color:rgba(255,255,255,.5)}
+.footer-bottom .disclaimer{max-width:70ch;line-height:1.8}
+
+/* ---------- تفاعلي ---------- */
+@media (min-width:600px){
+  .promise-row ul{grid-template-columns:repeat(3,1fr);gap:24px}
+  .strip-grid{grid-template-columns:repeat(2,1fr);gap:26px 32px}
+  .team-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+  .office-grid{grid-template-columns:1fr 1fr}
+  .exp-grid{grid-template-columns:1fr 1fr;column-gap:34px}
+  .photo-band-grid{gap:8px}
+}
+@media (min-width:900px){
+  .strip-grid{grid-template-columns:repeat(4,1fr)}
+  .about-grid{grid-template-columns:0.85fr 1fr;gap:56px;align-items:center}
+  .steps{grid-template-columns:repeat(5,1fr);gap:0;border-bottom:1px solid var(--line-light)}
+  .steps li{padding:22px 18px 22px 0;border-bottom:0;border-inline-end:1px solid var(--line-light)}
+  .steps li:last-child{border-inline-end:0}
+  .promises{grid-template-columns:repeat(3,1fr);gap:0}
+  .promise{border-top:1px solid var(--line-light);border-inline-end:1px solid var(--line-light);padding:18px 20px 18px 0}
+  .promise:last-child{border-inline-end:0}
+  .faq-grid{grid-template-columns:0.55fr 1fr;gap:56px;align-items:start}
+  .faq-head{position:sticky;top:96px;margin-bottom:0}
+  .contact-grid{grid-template-columns:1fr 0.9fr;gap:64px}
+  .office-grid{grid-template-columns:1.4fr 1fr 1fr;gap:0 40px}
+  .footer-grid{grid-template-columns:1.3fr .8fr .8fr 1fr;gap:40px}
+  .hero-inner{padding-bottom:clamp(48px,8vh,86px)}
+  .svc-row{grid-template-columns:auto 1fr 1fr;gap:0 28px;align-items:baseline;padding:26px 0}
+  .svc-row .svc-ico{grid-row:auto;width:34px;height:34px;margin-top:0;align-self:center}
+  .svc-row .svc-desc{font-size:.9rem}
+}
+@media (max-width:599px){
+  .team-photo{aspect-ratio:4/5;width:190px;margin-inline:auto}
+  .team-card{padding:16px 0 20px}
+  .hero h1{max-width:100%}
+  .svc-row .svc-title{font-size:1.22rem}
+  .fields-track{gap:5px 10px}
+}

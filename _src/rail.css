@@ -1,0 +1,39 @@
+/* v14 — horizontal swipe rails (BSA-style sideways browsing) */
+.rail-wrap{position:relative}
+.rail{
+  display:flex;gap:clamp(10px,1.4vw,16px);
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:4px;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail > figure{
+  flex:0 0 clamp(230px,30vw,360px);
+  scroll-snap-align:start;
+  margin:0;background:#4E1010;position:relative;
+}
+.rail > figure img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.rail > figure figcaption{
+  position:absolute;inset-inline:0;bottom:0;
+  padding:14px 16px 16px;
+  background:linear-gradient(to top,rgba(78,16,16,.92),rgba(78,16,16,.05));
+  color:#fff;font-size:.95rem;font-weight:600;line-height:1.5;
+}
+.rail-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.rail-nav button{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--rule);background:#FFFCF7;color:var(--brand);
+  font-size:1.2rem;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.rail-nav button:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.rail-nav button[disabled]{opacity:.3;cursor:default}
+.rail-nav button[disabled]:hover{background:#FFFCF7;color:var(--brand);border-color:var(--rule)}
+@media (max-width:760px){
+  .rail-nav{display:none}
+  .rail > figure{flex:0 0 78vw}
+}
