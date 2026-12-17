@@ -1,3 +1,5 @@
+**Live demo: https://fatima-legal-demo.bnjozf3.workers.dev**
+
 # fatima-legal-demo
 
 Demo site for **فاطمة للاستشارات القانونية** (Fatima Legal Consultancy, Dubai) — Arabic-first, RTL, four pages: الرئيسية، الخدمات، من نحن، تواصل.
